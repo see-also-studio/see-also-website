@@ -115,31 +115,32 @@ $screen-size: (
   background: var(--color--bg);
   padding: 1.47em 1.4em 2em 1.5em;
 
-  transform: translate3d(-50%, -50%, 0);
+  transform: translate3d(-50%, 100%, 0);
 
   //top: calc(100% - 7em);
 
+  left: 50%;
+  bottom: 3.25em;
 
   @include mq.mq($until: 690px) {
     font-size: 3.3vw;
     width: 14em;
     min-height: 15em;
     
-    $message: (
-      // x: 334,
-      x: 275,
-      y: 720,
-      w: 371,
-      h: 453,
-    );
-    $xPercent: map-get($message, x) / (map-get($screen-size, mw) - map-get($message, w)) * 100;
-    $yPercent: map-get($message, y) / (map-get($screen-size, mh) - map-get($message, h)) * 100;
+    // $message: (
+    //   // x: 334,
+    //   x: 275,
+    //   y: 720,
+    //   w: 371,
+    //   h: 453,
+    // );
+    // $xPercent: map-get($message, x) / (map-get($screen-size, mw) - map-get($message, w)) * 100;
+    // $yPercent: map-get($message, y) / (map-get($screen-size, mh) - map-get($message, h)) * 100;
 
-    // left: 1259 / map-get($screen-size, w) * 100 * 1vw;
-    // bottom: 95 / map-get($screen-size, h) * 100 * 1vh;
-    left: $xPercent * 1vw;
-    top: $yPercent * 1vh;
-
+    // // left: 1259 / map-get($screen-size, w) * 100 * 1vw;
+    // // bottom: 95 / map-get($screen-size, h) * 100 * 1vh;
+    // left: $xPercent * 1vw;
+    // top: $yPercent * 1vh;
   }
 
   @include mq.mq($from: 691px) {
@@ -147,20 +148,20 @@ $screen-size: (
     width: 19.25em;
     min-height: 13.6em;
 
-    $message: (
-      x: 1920,
-      //y: 1067,
-      y: 510,
-      w: 602,
-      h: 558,
-    );
-    $xPercent: map-get($message, x) / (map-get($screen-size, w) - map-get($message, w)) * 100;
-    $yPercent: map-get($message, y) / (map-get($screen-size, h) - map-get($message, h)) * 100;
+    // $message: (
+    //   x: 1920,
+    //   //y: 1067,
+    //   y: 510,
+    //   w: 602,
+    //   h: 558,
+    // );
+    // $xPercent: map-get($message, x) / (map-get($screen-size, w) - map-get($message, w)) * 100;
+    // $yPercent: map-get($message, y) / (map-get($screen-size, h) - map-get($message, h)) * 100;
 
-    //left: (0) / (map-get($screen-size, w)) * 100 * 1vw;
-    //top: 1067 / (map-get($screen-size, h) - 558) * 100 * 1vh;
-    left: $xPercent * 1vw;
-    top: $yPercent * 1vh;
+    // //left: (0) / (map-get($screen-size, w)) * 100 * 1vw;
+    // //top: 1067 / (map-get($screen-size, h) - 558) * 100 * 1vh;
+    // left: $xPercent * 1vw;
+    // top: $yPercent * 1vh;
   }
 
   &__inner {
