@@ -1,4 +1,3 @@
-// Shared helpers for fading overlays in and out opposite the starting screen.
 export const FADE_MS = 400;
 
 const animations = new WeakMap();

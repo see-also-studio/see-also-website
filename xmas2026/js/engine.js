@@ -1,7 +1,5 @@
-// Shared karaoke engine. Does not mutate the song data.
-const LEAD = 1, TAIL = 0.5; // default seconds a screen shows before its first word / after its last
+const LEAD = 1, TAIL = 0.5;
 
-// song = { screens }. Builds the DOM inside container k and returns the screen records.
 export function build(song, k) {
   k.replaceChildren();
   return song.screens.map(sc => {
@@ -28,7 +26,6 @@ export function build(song, k) {
   });
 }
 
-// Call every frame with the current time (seconds, offset already applied). Returns the active screen index.
 export function update(screens, t, cur) {
   const i = screens.findIndex(s => t >= s.from && t < s.to);
   if (i !== cur) {

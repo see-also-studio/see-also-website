@@ -1,6 +1,5 @@
 import { showOverlay, hideOverlay, isOverlayOpen } from './overlay.js';
 
-// Manages starting-screen inactivity detection and the screensaver overlay.
 export function createScreensaver({ start, screensaver, idleMs = 60000, onOpen, onClose }) {
   let idleTimer = 0, suppressClick = false;
   const isStartVisible = () => !start.hidden && !start.inert;

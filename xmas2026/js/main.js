@@ -7,15 +7,13 @@ import { createGlint } from './glint.js';
 import { fade } from './overlay.js';
 
 export const BG_GLINT_CONFIG = {
-  enabled: true,   // toggle background sparkles
-  minDelay: 2,  // min seconds between background sparkles
-  maxDelay: 2.5,   // max seconds between background sparkles
-  sizeMin: 60,     // min sparkle size (px)
-  sizeMax: 80,     // max sparkle size (px)
+  enabled: true,
+  minDelay: 2,
+  maxDelay: 2.5,
+  sizeMin: 60,
+  sizeMax: 80,
 };
 
-// Layout: songs/index.json = ["id", ...]; songs/<id>/lyrics.json plus the audio file it names.
-// lyrics.json = { title, image?, maxRotation?, style?, audio?, segments?, volume?, offset?, screens }. segments (array of raw chunk filenames) takes priority over audio (defaults to "audio.mp3"). volume is 0–1 (defaults to 1). title is the button label (falls back to id). style is an optional object of CSS properties/variables for the song button.
 const player = createAudioPlayer();
 const start = document.getElementById('start');
 const startText = document.getElementById('start-text');
@@ -70,7 +68,7 @@ createInfo({
 const ids = await (await fetch('songs/index.json', {
   cache: 'no-cache',
 })).json();
-const all = await Promise.all(ids.map(karaoke.getSong)); // titles live in each lyrics.json, so fetch them all up front
+const all = await Promise.all(ids.map(karaoke.getSong));
 const songs = ids.map((id, i) => ({
   id,
   title: all[i].title ?? id,

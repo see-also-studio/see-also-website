@@ -4,7 +4,6 @@ const reducedMotion = typeof matchMedia === 'function'
   ? matchMedia('(prefers-reduced-motion: reduce)')
   : null;
 
-// Reusable sparkle glint spawner. Call step(dt) from an existing loop, or start() to run its own.
 export function createGlint({ container, getPosition, className = 'glint', config = {} }) {
   function nextDelay() {
     if (!config.enabled) return 0;

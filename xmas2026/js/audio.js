@@ -2,8 +2,6 @@ import { FADE_MS } from './overlay.js';
 
 export const AUDIO_FADE_MS = FADE_MS;
 
-// Shared Web Audio playback and fade-out controller.
-// Accepts either a single audio URL string or an array of raw byte-chunk URLs.
 export function createAudioPlayer() {
   let ctx = null;
   let source = null;
@@ -152,7 +150,6 @@ export function createAudioPlayer() {
     return p;
   }
 
-  // Plays a short independent sound effect without interrupting main playback.
   async function playSfx(src, { volume = 1 } = {}) {
     if (!src) return;
     const c = unlock();
@@ -162,7 +159,7 @@ export function createAudioPlayer() {
       let bufferPromise = sfxBufferCache.get(src);
       if (!bufferPromise) {
         const raw = await preloadSfx(src);
-        // Copy the buffer before decoding so the cached bytes stay intact if needed again.
+        // slice so decodeAudioData doesn't detach the cached buffer
         bufferPromise = c.decodeAudioData(raw.slice(0));
         sfxBufferCache.set(src, bufferPromise);
       }

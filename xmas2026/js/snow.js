@@ -1,10 +1,9 @@
 import { createGlint } from './glint.js';
 
-// Fine-tuning options for falling snowflakes and clickable song flakes.
 export const SNOW_CONFIG = {
-  genericCount: 0,         // number of legacy '*' snowflakes (0 to disable)
-  songCopies: 1,           // duplicate falling buttons per song
-  rareCopies: 1,           // duplicate falling elements per rare image
+  genericCount: 0,
+  songCopies: 1,
+  rareCopies: 1,
   rareImages: [
     { src: 'assets/images-webp/glove.webp', maxRotation: 30 },
     { src: 'assets/images-webp/sun.webp', maxRotation: 30 },
@@ -12,43 +11,43 @@ export const SNOW_CONFIG = {
     { src: 'assets/images-webp/boxgrater.webp', maxRotation: 30 },
     { src: 'assets/images-webp/cherub.webp', maxRotation: 30 },
   ],
-  otherCopies: 4,          // duplicate falling elements per other image
+  otherCopies: 4,
   otherImages: [
     { src: 'assets/images-webp/snow-gold.webp', maxRotation: 180 },
     { src: 'assets/images-webp/snow-gold-small.webp', maxRotation: 180 },
   ],
-  defaultMaxRotation: 10,   // fallback max degrees either way when maxRotation isn't set
-  maxActive: 12,           // maximum flakes falling on screen at once (0 = all)
-  laneCount: 5,            // number of horizontal lanes to cycle through
-  spawnInterval: 0,        // seconds between launches (0 = auto-spaced from height, speed, and maxActive)
-  minSpeed: 40,            // minimum fall speed (px/sec)
-  maxSpeed: 75,            // maximum fall speed (px/sec)
-  backgroundSpeed: 0.25,   // speed multiplier behind overlays (0 stops snow completely)
-  speedTransition: 0.4,    // seconds to ease between normal and background speed (0 = instant)
-  swayRange: 25,           // horizontal drift amplitude (px)
-  swaySpeed: 0.8,          // horizontal drift frequency (rad/sec)
-  edgeBuffer: 0,          // wrap distance below bottom edge (px)
-  horizontalOverflow: 0.5, // fraction of flake width allowed off left/right edges (0 = inside, 0.5 = 50%)
-  enableGlint: true,       // toggle sparkle glints on song buttons
-  glintMinDelay: 1.2,      // min seconds between sparkle glints on song buttons
-  glintMaxDelay: 2.0,      // max seconds between sparkle glints on song buttons
-  glintSizeMin: 18,        // min sparkle size (px)
-  glintSizeMax: 34,        // max sparkle size (px)
-  enableJiggle: true,      // toggle occasional wobble on song buttons
-  jiggleMinDelay: 1.2,     // min seconds between jiggles on song buttons
-  jiggleMaxDelay: 2.8,     // max seconds between jiggles on song buttons
-  jiggleDuration: 1.8,     // length of one jiggle (seconds)
-  jiggleAngle: 3,          // peak wobble degrees either way
-  jiggleShakes: 3,         // number of back-and-forth wobbles per jiggle
-  jiggleScale: 0.05,       // subtle pop scale during jiggle (0 = rotation only)
-  songStyles: [            // cycled CSS property overrides for song buttons without their own lyrics.json style
+  defaultMaxRotation: 10,
+  maxActive: 12,
+  laneCount: 5,
+  spawnInterval: 0,
+  minSpeed: 40,
+  maxSpeed: 75,
+  backgroundSpeed: 0.25,
+  speedTransition: 0.4,
+  swayRange: 25,
+  swaySpeed: 0.8,
+  edgeBuffer: 0,
+  horizontalOverflow: 0.5,
+  enableGlint: true,
+  glintMinDelay: 1.2,
+  glintMaxDelay: 2.0,
+  glintSizeMin: 18,
+  glintSizeMax: 34,
+  enableJiggle: true,
+  jiggleMinDelay: 1.2,
+  jiggleMaxDelay: 2.8,
+  jiggleDuration: 1.8,
+  jiggleAngle: 3,
+  jiggleShakes: 3,
+  jiggleScale: 0.05,
+  songStyles: [
     // { '--shadow-color--alt': '#20A009' },
     // { '--shadow-color--alt': '#B00B0B' },
     // { '--shadow-color--alt': '#0A26A5' },
   ],
-  clickSfx: 'assets/audio/click.mp3',            // optional sound effect URL on song button click (empty = off, ignores delay)
-  clickSfxVolume: 0.35,       // click sound effect volume (0–1)
-  clickSfxDelayMs: 300      // ms to delay karaoke song playback when clickSfx is set
+  clickSfx: 'assets/audio/click.mp3',
+  clickSfxVolume: 0.35,
+  clickSfxDelayMs: 300
 
   // // Temp stop snow movement
   // swayRange: 0,
@@ -93,7 +92,6 @@ function makeDecorativeSpecs(type, images, copies) {
   );
 }
 
-// Creates and animates falling song buttons and decorative flakes inside container.
 export function createSnow({ container, songs, onSongSelect, onSongSfx, onUnlock, config = SNOW_CONFIG }) {
   const songSpecs = songs.flatMap(song =>
     Array.from({ length: config.songCopies }, (_, copy) => ({ type: 'song', song, copy }))
@@ -178,7 +176,6 @@ export function createSnow({ container, songs, onSongSelect, onSongSfx, onUnlock
     }
   }
 
-  // Shuffle bag so every lane is used evenly and consecutive launches spread across the width.
   const laneCount = Math.max(1, config.laneCount);
   let laneBag = [];
   let lastLane = -1;
@@ -186,13 +183,11 @@ export function createSnow({ container, songs, onSongSelect, onSongSfx, onUnlock
   function takeLane(activeList) {
     if (!laneBag.length) {
       laneBag = shuffle(Array.from({ length: laneCount }, (_, i) => i));
-      // Avoid immediately repeating the previous lane after a reshuffle.
       if (laneBag.length > 1 && laneBag[0] === lastLane) {
         const swap = 1 + Math.floor(Math.random() * (laneBag.length - 1));
         [laneBag[0], laneBag[swap]] = [laneBag[swap], laneBag[0]];
       }
     }
-    // Prefer a lane that doesn't already have another flake still entering at the top.
     let idx = laneBag.findIndex(lane => !activeList.some(f => f.lane === lane && f.y + (f.h - f.rotH) / 2 < f.rotH));
     if (idx === -1) idx = 0;
     const [lane] = laneBag.splice(idx, 1);
@@ -282,7 +277,6 @@ export function createSnow({ container, songs, onSongSelect, onSongSfx, onUnlock
   const active = [];
   const waiting = shuffle(flakes);
 
-  // Shuffle bag for cycling songStyles without repeating the same style back-to-back.
   const songStyles = Array.isArray(config.songStyles) ? config.songStyles : [];
   let styleBag = [];
   let lastStyleIdx = -1;
@@ -319,7 +313,6 @@ export function createSnow({ container, songs, onSongSelect, onSongSfx, onUnlock
     positionFlake(f, w, time);
   }
 
-  // Spread the starting screenful into even vertical bands so it looks balanced from frame 1.
   function seedInitial() {
     const initialCount = getMaxActive();
     if (!initialCount) return;
@@ -371,7 +364,7 @@ export function createSnow({ container, songs, onSongSelect, onSongSfx, onUnlock
     onSongSelect(btn.dataset.songId);
   });
 
-  // Unlock audio and play click SFX on pointer release (iOS Safari often ignores pointerdown for Web Audio).
+  // iOS Safari needs pointerup to unlock Web Audio
   document.addEventListener('pointerup', () => {
     if (!suppressClick) return;
     onUnlock?.();
@@ -383,7 +376,7 @@ export function createSnow({ container, songs, onSongSelect, onSongSfx, onUnlock
     if (suppressClick) clearSuppressClick();
   }, true);
 
-  // Swallow the trailing click so it doesn't land on #karaoke and immediately close it.
+  // swallow trailing click so it doesn't close karaoke
   document.addEventListener('click', e => {
     if (!suppressClick) return;
     onUnlock?.();
@@ -393,7 +386,6 @@ export function createSnow({ container, songs, onSongSelect, onSongSfx, onUnlock
     e.stopPropagation();
   }, true);
 
-  // Keep keyboard activation (Enter/Space) working on the <button> elements.
   container.addEventListener('click', e => {
     if (e.detail !== 0) return;
     const btn = e.target.closest('button[data-song-id]');

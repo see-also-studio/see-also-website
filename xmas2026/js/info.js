@@ -1,20 +1,18 @@
 import { showOverlay, hideOverlay, isOverlayOpen, getFadeMs } from './overlay.js';
 
-export const INFO_SCROLL_SPEED = 60;     // auto-scroll speed (px/sec)
-export const INFO_START_DELAY_MS = 100;   // delay before auto-scroll starts (ms)
-export const INFO_RESUME_DELAY_MS = 100; // pause after manual scroll before resuming (ms)
-export const INFO_AUDIO_VOLUME = 0.15;      // background music volume (0–1)
+export const INFO_SCROLL_SPEED = 60;
+export const INFO_START_DELAY_MS = 100;
+export const INFO_RESUME_DELAY_MS = 100;
+export const INFO_AUDIO_VOLUME = 0.15;
 
 const SCROLL_KEYS = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ']);
 
 const INFO_AUDIO = 'assets/audio/info.mp3';
 
-// Wraps each word inside #info <p> elements in .w spans so auto-wrapped visual rows wipe left-to-right one at a time.
 function wrapInfoWords(info) {
   const words = [];
   function wrapNode(node, out) {
     if (node.nodeType === 3) {
-      // Split on regular whitespace only so &nbsp; pairs (like "See,&nbsp;Also") stay together.
       for (const part of node.textContent.split(/([ \t\r\n]+)/)) {
         if (!part) continue;
         if (/^[ \t\r\n]+$/.test(part)) {
@@ -47,7 +45,6 @@ function wrapInfoWords(info) {
   return words;
 }
 
-// Manages opening, auto-scrolling, and closing the info overlay.
 export function createInfo({ player, start, info, openBtn, closeBtn, onOpen, onClose }) {
   const words = wrapInfoWords(info);
   const lastPct = new Map();
@@ -66,7 +63,6 @@ export function createInfo({ player, start, info, openBtn, closeBtn, onOpen, onC
   function updateKaraoke() {
     if (!words.length) return;
 
-    // Group words into visual rows from their rendered screen positions (adapts to wrapping & resize).
     const rows = [];
     for (const el of words) {
       const rect = el.getBoundingClientRect();
@@ -93,7 +89,6 @@ export function createInfo({ player, start, info, openBtn, closeBtn, onOpen, onC
     const fadeStart = Math.max(1, maxScroll - getCloseBuffer());
     const progress = maxScroll > 0 ? Math.min(1, Math.max(0, info.scrollTop / fadeStart)) : 0;
 
-    // Sweep one visual row at a time from scroll 0 to fade-out, weighted by row width for steady speed.
     const totalWidth = rows.reduce((sum, r) => sum + Math.max(1, r.right - r.left), 0);
     const targetDist = progress * totalWidth;
     let cursor = 0;
