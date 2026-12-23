@@ -66,7 +66,6 @@ createInfo({
 });
 
 const ids = await (await fetch('songs/index.json', {
-  cache: 'no-cache',
 })).json();
 const all = await Promise.all(ids.map(karaoke.getSong));
 const songs = ids.map((id, i) => ({

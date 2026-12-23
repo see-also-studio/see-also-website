@@ -7,7 +7,6 @@ export function createKaraoke({ player, start, karaoke, titleEl, container, onOp
   let song = { offset: 0 }, screens = [], cur = -1, req = 0, delayTimer = 0;
   const cache = {};
   const getSong = id => cache[id] ??= fetch(`songs/${id}/lyrics.json`, {
-    cache: 'no-cache',
   }).then(r => r.json());
 
   function clearDelay() {
