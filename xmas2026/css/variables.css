@@ -43,6 +43,10 @@
   --background-alt: rgba(1, 61, 255, 0.6);
 }
 
+/*
+Clamps type below the lower value, smoothly increases in size to the upper value based on browser width, and then sticks to the upper value based on browser width once reached.
+The px values are basically our mob/desktop widths we designed to, and then this allows us to have smooth font sizes between the two by just grabbing the two font sizes from our design files.
+*/
 .fluid-type {
   --font-lower: 16;
   --font-upper: 16;
