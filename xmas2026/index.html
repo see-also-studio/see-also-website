@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>See, Also — Season’s Greetings</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/snow.css">
+  <link rel="stylesheet" href="css/screens.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div id="bg-glints" class="bg-glints" aria-hidden="true"></div>
+  <div id="snow" class="snow"></div>
+
+  <main id="start" class="fluid-type">
+    <nav id="nav" aria-label="Songs" hidden></nav>
+    <button type="button" id="infoBtn">Info</button>
+    <div id="enable-sound">(Enable sound on your device)</div>
+  </main>
+
+  <div id="start-text" class="fluid-type">
+    <span>Happy</span>
+    <span>holidays</span>
+    <span>from</span>
+    <span>See,&nbsp;Also</span>
+  </div>
+
+  <section id="karaoke" class="overlay fluid-type" aria-label="Karaoke player" hidden>
+    <h1 id="songTitle"></h1>
+    <div id="k"></div>
+  </section>
+
+  <section id="info" class="overlay fluid-type" aria-label="Info" hidden>
+    <div>
+      <p>
+        Season’s Greetings<br> 
+        Click on the coloured objects <sup>♪</sup><br>
+      </p>
+      <p>
+        Foil objects by See,&nbsp;Also<br> 
+      </p>
+      <p>
+        Web design + dev by See,&nbsp;Also<br>
+      </p>
+      <p>
+        Featured songs:<br>
+        Blue Christmas<br>
+        (Elvis, 1957)<br>
+      </p>
+      <p>
+        Hard Candy Christmas<br>
+        (Dolly Parton, 1982)<br>
+      </p>
+      <p>
+        River<br>
+        (Joni Mitchell, 1971)<br>
+      </p>
+      <p>
+        Christmas Time Is Here<br>
+        (Vince Guaraldi, 1965)<br>
+      </p>
+      <p>
+        Special mention to the cheese-graters of the 2026 solar eclipse and the <a target="_blank" rel="noreferrer" href="https://wikishire.co.uk/wiki/Hackpen_White_Horse">Hackpen White Horse</a><br> 
+      </p>
+      <p>
+        See,&nbsp;Also Studio 2026<br> 
+        <a target="_blank" href="https://www.see-also.com/">see-also.com</a><br>
+      </p>
+      <button type="button" id="infoClose" aria-label="Close info" hidden>Close</button>
+    </div>
+  </section>
+
+  <section id="screensaver" class="overlay" aria-label="Screensaver" hidden></section>
+</body>
+</html>

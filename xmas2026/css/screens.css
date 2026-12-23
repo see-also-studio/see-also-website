@@ -1,0 +1,170 @@
+/* Starting screen */
+#start {
+  --font-lower: 24;
+  --font-upper: 25;
+  z-index: var(--z-start);
+}
+
+#start-text {
+  --font-lower: 40;
+  --font-upper: 40;
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-start-text);
+  pointer-events: none;
+
+  span {
+    position: absolute;
+    left: var(--x, 50%);
+    top: var(--y, 50%);
+    /* Keep element within bounds of browser window */
+    transform: translate(calc(var(--x, 50%) * -1), calc(var(--y, 50%) * -1));
+    white-space: nowrap;
+  }
+
+  span:nth-child(1) { 
+    --x: 6%;   
+    --y: 6%; 
+  }
+
+  span:nth-child(2) { 
+    --x: 70%; 
+    --y: 21%; }
+
+  span:nth-child(3) { 
+    --x: 37%;  
+    --y: 51%; 
+  }
+  
+  span:nth-child(4) { 
+    --x: 87%; 
+    --y: 73%; 
+  }
+}
+
+#infoBtn {
+  position: fixed;
+  padding: 0.5em;
+
+  @media (width < 500px) {
+    top: 0;
+    right: 0;
+  }
+
+  @media (width >= 500px) {
+    bottom: 0;
+    left: 0;
+  }
+}
+
+#enable-sound {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  padding: 0.5em;
+  pointer-events: none;
+
+  @media (width < 500px) {
+    text-align: center;
+    left: 0;
+  }
+}
+
+/* Karaoke */
+#karaoke {
+  display: flex;
+  flex-direction: column;
+  --font-lower: 28;
+  --font-upper: 70;
+  text-align: center;
+  gap: calc(var(--line-height) * 1em);
+  padding-left: 3vw;
+  padding-right: 3vw;
+
+  #songTitle{
+    font-size: 0.87em;
+    color: var(--text-color-alt);
+    margin: 0;
+    padding: 0.0em;
+  }
+
+  #k {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: calc(var(--line-height) * 2em);
+  }
+}
+
+@property --p {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+.w,
+#start-text.is-karaoke span {
+  background: linear-gradient(90deg, var(--lyric-active) var(--p, 0%), var(--lyric-idle) var(--p, 0%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+#start-text.is-karaoke span {
+  animation-duration: 9s;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  animation-delay: 1s;
+
+  &:nth-child(1) { animation-name: start-karaoke-1; }
+  &:nth-child(2) { animation-name: start-karaoke-2; }
+  &:nth-child(3) { animation-name: start-karaoke-3; }
+  &:nth-child(4) { animation-name: start-karaoke-4; }
+}
+
+@keyframes start-karaoke-1 {
+  0%        { --p: 0%; }
+  14%, 100% { --p: 100%; }
+}
+
+@keyframes start-karaoke-2 {
+  0%, 16%   { --p: 0%; }
+  34%, 100% { --p: 100%; }
+}
+
+@keyframes start-karaoke-3 {
+  0%, 36%   { --p: 0%; }
+  46%, 100% { --p: 100%; }
+}
+
+@keyframes start-karaoke-4 {
+  0%, 48%   { --p: 0%; }
+  70%, 100% { --p: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #start-text.is-karaoke span {
+    animation: none;
+    --p: 0%;
+  }
+}
+
+/* Info */
+#info {
+  --font-lower: 32;
+  --font-upper: 70;
+  text-align: center;
+  overflow-y: auto;
+  padding-top: 30vh;
+  padding-bottom: 50vh;
+  padding-left: 5vw;
+  padding-right: 5vw;
+}
+
+/* Screensaver */
+#screensaver {
+  z-index: var(--z-screensaver);
+  background: var(--background-alt);
+}

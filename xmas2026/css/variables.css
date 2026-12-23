@@ -1,0 +1,60 @@
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/Inter-Bold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: bold;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/Inter-BoldItalic.woff2') format('woff2');
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* Z order */
+  --z-bg: -1;
+  --z-snow: 0;
+  --z-start: 1;
+  --z-screensaver: 2;
+  --z-start-text: 3;
+  --z-overlay: 4;
+
+  /* Effects */
+  --overlay-blur: 4px;
+
+  /* Typography */
+  --font-body: 'Inter' , sans-serif;
+  --line-height: 1.15;
+  --text-base: clamp(1rem, 2.5vw, 1.25rem);
+  --text-karaoke: clamp(1.25rem, 4vw, 2.5rem);
+  /* --text-stroke: clamp(1px, 0.14vw, 2px); */
+  --text-stroke: 1px;
+
+  /* Colors */
+  --text-color: white;
+  --text-color-alt: #F6FF00;
+  --lyric-active: var(--text-color-alt);
+  --lyric-idle: var(--text-color);
+  --background: #E5E1D9;
+  --background-alt: rgba(1, 61, 255, 0.6);
+}
+
+.fluid-type {
+  --font-lower: 16;
+  --font-upper: 16;
+  font-size: clamp(
+    calc(var(--font-lower) / 16 * 1rem),
+    calc(
+      (
+        var(--font-lower) + 
+        (var(--font-upper) - var(--font-lower)) *
+        ((100vw - 393px) / (1512px - 393px))
+      ) / 16 * 1rem
+    ),
+    calc(var(--font-upper) * 100 / 1512 * 1vw)
+  );
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Christmas Time Is Here",
+  "image": "../../assets/images-webp/sprig.webp",
+  "segments": ["time-seg_aa", "time-seg_ab", "time-seg_ac", "time-seg_ad"],
+  "offset": 0,
+  "screens": [
+    { "start": 0,
+      "end": 28.0,
+      "text": [
+        [{"t":"[instrumental]","s":0,"e":8.3}],
+        [{"t":"Christmas ","s":9.417},{"t":"time ","s":10.549},{"t":"is ","s":11.271},{"t":"here","s":12.138}],
+        [{"t":"Happiness ","s":14.178},{"t":"and ","s":16.348},{"t":"cheer","s":16.759}],
+        [{"t":"Fun ","s":19.131},{"t":"for ","s":19.332},{"t":"all ","s":19.838},{"t":"that ","s":20.958},{"t":"children ","s":21.321},{"t":"call","s":22.085}],
+        [{"t":"Their ","s":23.258},{"t":"favorite ","s":23.7},{"t":"time ","s":23.982},{"t":"of ","s":25.107},{"t":"year","s":25.831}]
+      ]
+    },
+    { "start": 28.0,
+      "end": 51,
+      "text": [
+        [{"t":"Snowflakes ","s":28.374},{"t":"in ","s":28.745},{"t":"the ","s":30.497},{"t":"air","s":30.822}],
+        [{"t":"Carols ","s":33.126},{"t":"everywhere","s":34.137}],
+        [{"t":"Olden ","s":37.801},{"t":"times ","s":38.486},{"t":"and ","s":39.82},{"t":"ancient ","s":40.222},{"t":"rhymes","s":40.979}],
+        [{"t":"Of ","s":42.203},{"t":"love ","s":42.606},{"t":"and ","s":43.08},{"t":"dreams ","s":43.603},{"t":"to ","s":44.217},{"t":"share","s":44.822}]
+      ]
+    }
+  ]
+}
